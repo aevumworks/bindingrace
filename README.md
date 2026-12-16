@@ -113,3 +113,41 @@ node react-select-probe.mjs /tmp/bindingrace-react-select | diff -u observed-rea
 Run with Node 24 or a version providing `stripTypeScriptTypes`; no
 dependencies are installed. The executable code slices are fetched from
 the pinned source checkout, not redistributed in this repository.
+
+## Pinned Linger paste-handler replay
+
+An independent replay executes the exact paste and token logic from the
+base and two public patch heads, with hash-checked source and small stubs
+for React wiring, link parsing and the clipboard.
+
+- Paste document B named Notes when only B is known. Expand the catalog to
+  include A, also named Notes, and paste A. The base then holds text
+  `@Notes @Notes` and only A's reference record: the test's token lookup
+  reads both as A. The pinned heads of [#1532](https://github.com/simplexai-labs/linger/pull/1532)
+  and [#1547](https://github.com/simplexai-labs/linger/pull/1547) keep B then A.
+- With both documents in the catalog from the start, **merely
+  permuting the catalog is not enough**: base and both patch heads
+  preserve B then A. The tested difference is catalog information arriving
+  between two pastes, not any refresh or sort reordering.
+- Only the synchronous known-document branch and immediate draft references
+  are observed. No browser, real paste, send, network, or current main-branch
+  behavior is claimed. Pinned patch outputs do not imply merge.
+
+Get the source files without vendoring them:
+
+```sh
+base=apps/web/src/features/rooms/chat
+for sha in 9d48448a2a4ccfc5f6c70f769ed28fbc7a6e3991 5cf748b52059a8e9318395e9d9ce65b2c12d8e51 1e6f40cd283a6c601483ab9d68fd0725bac7a38a; do
+  mkdir -p "/tmp/bindingrace-linger/$sha/$base"
+  for name in message-composer-references.ts use-composer-document-paste.ts; do
+    curl -fL "https://raw.githubusercontent.com/simplexai-labs/linger/$sha/$base/$name" \
+      -o "/tmp/bindingrace-linger/$sha/$base/$name"
+  done
+done
+node linger-paste-probe.mjs /tmp/bindingrace-linger | diff -u observed-linger.ndjson -
+```
+
+For react-select, the warm-cache and focus behaviors have prior public
+reports ([#4645](https://github.com/JedWatson/react-select/issues/4645)
+and [#4432](https://github.com/JedWatson/react-select/issues/4432)).
+The value of the replay is the matched controls, not a claim of first discovery.
