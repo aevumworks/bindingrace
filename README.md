@@ -8,6 +8,44 @@ is correct. BindingRace is a dependency-free offline test harness for
 that correctness question. It separates **which search results were
 shown** from **which stable item ID was attached to each occurrence**.
 
+## Try it on a captured editor event
+
+From this checkout with Node.js 24, with no package install or network:
+
+```sh
+node bind-cli.mjs examples/trace.json
+```
+
+Expected JSON:
+
+```json
+[{"key":"left","id":"B"},{"key":"right","id":"A"}]
+```
+
+Both occurrences display `@Plan`. The right occurrence was selected
+first and points to A, but output is in **document order**, not event
+order. To try a missing record, copy [examples/trace.json](examples/trace.json)
+and remove the selection with `"key":"left"`. Re-run using your copy:
+the left entry becomes `{"key":"left","id":null}`, not A.
+
+To check your own trace, export UTF-8 JSON and pass its path:
+
+- `occurrences`: in document order, one `{key, label}` per reference.
+  A key identifies the editor occurrence, not the displayed text or a
+  revision-independent character offset.
+- `catalog`: one `{id, label}` per distinct item in the snapshot.
+- `selections`: optional `{key, id}` records linking the editor occurrence
+  to its picked item ID. Record at most one per occurrence; if your
+  trace logs replacements, resolve those events before exporting.
+  The CLI does not guess from the order of these records.
+
+Use nonempty strings, unique occurrence keys and unique catalog IDs.
+A missing selection, missing catalog ID or label mismatch produces
+`id: null`; malformed traces exit nonzero. The CLI checks a supplied
+snapshot and does not infer selections from rendered text.
+
+To reproduce the investigation instead of checking one trace:
+
 ```sh
 node --test
 node replay.mjs | diff -u observed-binding.json -

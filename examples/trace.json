@@ -1,0 +1,5 @@
+{
+  "occurrences": [{"key":"left","label":"Plan"},{"key":"right","label":"Plan"}],
+  "catalog": [{"id":"A","label":"Plan"},{"id":"B","label":"Plan"}],
+  "selections": [{"key":"right","id":"A"},{"key":"left","id":"B"}]
+}
