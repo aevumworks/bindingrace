@@ -1,0 +1,72 @@
+{
+  "pin": "4b6948078684bee394e09dd8e7cdc2d7f89e0fad",
+  "catalog": [
+    {
+      "reuse": true,
+      "sameLabel": true,
+      "key": "value (default)",
+      "selected": [
+        "A"
+      ],
+      "enter": [
+        "A"
+      ]
+    },
+    {
+      "reuse": false,
+      "sameLabel": true,
+      "key": "value (default)",
+      "selected": [
+        "A"
+      ],
+      "enter": [
+        "B"
+      ]
+    },
+    {
+      "reuse": false,
+      "sameLabel": false,
+      "key": "value (default)",
+      "selected": [
+        "A"
+      ],
+      "enter": [
+        "B"
+      ]
+    },
+    {
+      "reuse": false,
+      "sameLabel": true,
+      "key": "label (override)",
+      "selected": [
+        "B",
+        "A"
+      ],
+      "enter": [
+        "B"
+      ]
+    }
+  ],
+  "cold": {
+    "finalThird": 6,
+    "clearStaysEmpty": 6
+  },
+  "warm": {
+    "beforeLate": {
+      "typed": "a",
+      "loaded": "a",
+      "ids": [
+        "1"
+      ],
+      "requests": 2
+    },
+    "afterLate": {
+      "typed": "a",
+      "loaded": "ab",
+      "ids": [
+        "2"
+      ],
+      "requests": 2
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "queries": [
+    "a",
+    "ab",
+    "a"
+  ],
+  "ordersPerCell": 6,
+  "endpoint": "Final suggestion after all replies. Clear expects no suggestion. No selection or binding measured.",
+  "totals": {
+    "distinct": {
+      "last_response": {
+        "staleSource": 4,
+        "visibleLabelDiff": 4,
+        "suggestionIdDiff": 4
+      },
+      "query_only": {
+        "staleSource": 3,
+        "visibleLabelDiff": 3,
+        "suggestionIdDiff": 3
+      },
+      "revision": {
+        "staleSource": 0,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 0
+      }
+    },
+    "sameLabel": {
+      "last_response": {
+        "staleSource": 4,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 4
+      },
+      "query_only": {
+        "staleSource": 3,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 3
+      },
+      "revision": {
+        "staleSource": 0,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 0
+      }
+    },
+    "identical": {
+      "last_response": {
+        "staleSource": 4,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 0
+      },
+      "query_only": {
+        "staleSource": 3,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 0
+      },
+      "revision": {
+        "staleSource": 0,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 0
+      }
+    },
+    "clear": {
+      "last_response": {
+        "staleSource": 6,
+        "visibleLabelDiff": 6,
+        "suggestionIdDiff": 6
+      },
+      "query_only": {
+        "staleSource": 0,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 0
+      },
+      "revision": {
+        "staleSource": 0,
+        "visibleLabelDiff": 0,
+        "suggestionIdDiff": 0
+      }
+    }
+  }
+}

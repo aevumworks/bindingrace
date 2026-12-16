@@ -1,0 +1,92 @@
+{
+  "cases": 8,
+  "totalOccurrencesPerMethod": 16,
+  "totals": {
+    "label_first": {
+      "complete": 0,
+      "correct": 8,
+      "wrong": 8,
+      "abstained": 0
+    },
+    "catalog_fifo": {
+      "complete": 4,
+      "correct": 8,
+      "wrong": 8,
+      "abstained": 0
+    },
+    "selection_fifo": {
+      "complete": 4,
+      "correct": 8,
+      "wrong": 8,
+      "abstained": 0
+    },
+    "explicit": {
+      "complete": 8,
+      "correct": 16,
+      "wrong": 0,
+      "abstained": 0
+    }
+  },
+  "indistinguishableWithoutOccurrenceProvenance": [
+    {
+      "observed": {
+        "occurrences": [
+          {
+            "key": "left",
+            "label": "Plan"
+          },
+          {
+            "key": "right",
+            "label": "Plan"
+          }
+        ],
+        "catalog": [
+          {
+            "id": "A",
+            "label": "Plan"
+          },
+          {
+            "id": "B",
+            "label": "Plan"
+          }
+        ],
+        "multiset": [
+          "A",
+          "B"
+        ]
+      },
+      "possibleIntentAssignments": [
+        [
+          {
+            "key": "left",
+            "id": "A"
+          },
+          {
+            "key": "right",
+            "id": "B"
+          }
+        ],
+        [
+          {
+            "key": "left",
+            "id": "B"
+          },
+          {
+            "key": "right",
+            "id": "A"
+          }
+        ]
+      ],
+      "explicitWithoutSelections": [
+        {
+          "key": "left",
+          "id": null
+        },
+        {
+          "key": "right",
+          "id": null
+        }
+      ]
+    }
+  ]
+}

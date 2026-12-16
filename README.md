@@ -1,2 +1,115 @@
-# bindingrace
-Replay stale suggestions and wrong same-label references without guessing user intent.
+# BindingRace
+
+**Someone picked two documents named Plan. The text says @Plan twice.
+Which one did they pick first in the document?**
+
+A reference can point to the wrong item even when every displayed label
+is correct. BindingRace is a dependency-free offline test harness for
+that correctness question. It separates **which search results were
+shown** from **which stable item ID was attached to each occurrence**.
+
+```sh
+node --test
+node replay.mjs | diff -u observed-binding.json -
+node async-replay.mjs
+```
+
+## Same observation, opposite intent
+
+Fix the visible document `@Plan / @Plan`, the catalog order `[A,B]`
+(two distinct Plan documents), and the set of selected IDs `{A,B}`.
+The left reference might be A and the right B, or the opposite.
+After dropping the selection-to-occurrence mapping, both observations
+are identical. A deterministic full guess cannot be correct in both.
+For `k` indistinguishable occurrences with each catalog ID used once,
+there are `k!` possible assignments. This is a counting result for that
+model, not an estimate of how often users pick duplicates.
+
+Eight fixture cells cross independent left/right intent, catalog order,
+and event order. Label-first never gets a complete document right.
+Catalog-order and selection-order FIFO each get four of eight complete
+documents right. The occurrence-bound record gets eight of eight.
+Report wrong slots, abstentions, and whole-document accuracy separately:
+an implementation that refuses everything has no wrong bindings but
+offers no coverage.
+
+The candidate stable-binding rule takes a recorded `{key,id}` for
+each occurrence and binds only when both the ID and label still agree
+with the supplied snapshot. Missing receipts (e.g. pasted plain text)
+or stale IDs remain unresolved; no label fallback. IDs may be reused
+in distinct occurrences. The demo assumes the editor records the
+correct occurrence event and gives occurrences unique keys. It does
+not recover missing provenance or implement merge/edit semantics,
+and reusing a key across revisions is not safe.
+
+## Why replay ordering separately?
+
+Asynchronous search-result order is a separate axis. A last-response-wins
+picker can show an outdated result list even when each eventual pick is
+correctly bound to an item. Checking request identity before updating
+the list prevents that class of stale update in this model, but does
+not make labels unique. Equal payloads can hide stale provenance,
+so displayed list equality alone is not a complete trace audit.
+
+These are local, deterministic editor/transport-free controls, not
+real-user failure frequencies or a new UI security mechanism. In a real
+test, collect request start/response IDs, the chosen item ID, an editor
+occurrence ID that survives permitted edits, and a final serialized
+snapshot. Don't treat request timing or catalog sort order as intent.
+
+## Experiment: same query string, different request
+
+For three overlapping searches `a → ab → a`, the six response orders
+have final stale provenance counts of **4/6** (last response wins),
+**3/6** (compare the query string only), and **0/6** (compare request
+revision). Comparing the query fails when search returns to the original
+string. In an equal-label control, final visible labels never differ even
+when the underlying suggestion ID differs. In an equal-payload control,
+old provenance alone does not imply a wrong result. Clearing the input
+also invalidates outstanding replies in the revision model. The report
+is reproducible with:
+
+```sh
+node async-replay.mjs | diff -u observed-async.json -
+```
+
+Stable IDs are already commonplace; for example, the
+[Tiptap Mention extension](https://tiptap.dev/docs/editor/extensions/nodes/mention)
+documents storing an ID separately from rendering the label.
+The contribution here is the indistinguishability witness, multiple
+implementation baselines, and executable comparison of independent orders.
+
+A source motivation is [Linger #1532](https://github.com/simplexai-labs/linger/pull/1532),
+which concerns pasted room-document references and duplicate visible titles.
+The fixed model above is deliberately more general; its fixture results do
+not establish that the upstream UI exhibits the same counts or that a patch
+has merged.
+
+## Pinned real source probe: react-select
+
+The optional probe uses four hash-checked files at
+[react-select 4b69480](https://github.com/JedWatson/react-select/tree/4b6948078684bee394e09dd8e7cdc2d7f89e0fad).
+It executes selected upstream functions and callback bodies with controlled
+state slots, without shipping upstream code or mounting React. The cold-cache
+and clear controls agree for all six schedules. A separate **warm-cache**
+sequence (successful `a`, start `ab`, return to cached `a`, let `ab`
+finish late) leaves the callback state with typed input `a` but loaded
+input `ab`. This reproduces a difference in loaded state, not
+a React/DOM trace or proof that an end user picked the wrong option.
+
+The option-identity control finds that default value-based selection stays
+with A across a reordered list; overriding identity to use the label makes
+two distinct Plan options count as selected. Reusing the focused object
+preserves the Enter target on reorder, whereas cloning option objects can
+change that target even when labels are distinct. Focus and selection
+are distinct mechanisms, not an inevitable duplicate-name error.
+
+```sh
+git clone https://github.com/JedWatson/react-select.git /tmp/bindingrace-react-select
+git -C /tmp/bindingrace-react-select checkout --detach 4b6948078684bee394e09dd8e7cdc2d7f89e0fad
+node react-select-probe.mjs /tmp/bindingrace-react-select | diff -u observed-react-select.json -
+```
+
+Run with Node 24 or a version providing `stripTypeScriptTypes`; no
+dependencies are installed. The executable code slices are fetched from
+the pinned source checkout, not redistributed in this repository.
