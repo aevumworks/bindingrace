@@ -189,3 +189,46 @@ For react-select, the warm-cache and focus behaviors have prior public
 reports ([#4645](https://github.com/JedWatson/react-select/issues/4645)
 and [#4432](https://github.com/JedWatson/react-select/issues/4432)).
 The value of the replay is the matched controls, not a claim of first discovery.
+
+## Actual ProseMirror edit mapping: an offset is not an occurrence ID
+
+A separate optional replay uses real
+[prosemirror-model 1.25.1](https://www.npmjs.com/package/prosemirror-model/v/1.25.1)
+and [prosemirror-transform 1.10.5](https://www.npmjs.com/package/prosemirror-transform/v/1.10.5).
+It builds a small document with two atomic mention nodes carrying
+distinct occurrence keys, both labelled Plan. No React or browser
+mount is required.
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts prosemirror-model@1.25.1 prosemirror-transform@1.10.5 orderedmap@2.1.1
+node prosemirror-mapping-replay.mjs
+node --test prosemirror-mapping-replay.test.mjs
+```
+
+Use a disposable checkout for the optional dependencies. The ordinary
+offline harness remains dependency-free. Actual Node 24.24.0 results:
+
+| Edit of first occurrence A | Raw offset | Mapped, left association | Mapped, right association (ignoring deletion) | Guarded occurrence |
+| --- | --- | --- | --- | --- |
+| Unchanged | A | A | A | A |
+| Insert emoji at A's start | unresolved | unresolved | A | A |
+| Insert C (same label) at A's start | C | C | A | A |
+| Replace A with C (same label) | C | C | C | unresolved |
+| Replace A with same item, new occurrence | new | new | new | unresolved |
+
+The real mapping moves A's start from 1 to 3 for the emoji insertion,
+and to 2 for insertion of an atomic mention. Right-associated mapping
+marks both replacement cases deleted even while the mapped position
+has a plausible mention. The guarded control checks deletion and the
+captured occurrence key and item ID, instead of accepting any same-label
+node at a mapped position. The second original occurrence B remains
+correctly mapped in all five scenarios.
+
+Relative to the independently declared desired outcomes, the four
+strategies match 1/5, 1/5, 3/5 and 5/5 cases; the guarded one has three
+correct surviving bindings and two correct abstentions. This is a small
+authored editor-model counterexample, not real-user error frequencies,
+a ProseMirror defect, or a claim that right association always matches
+the application intent. Applications have to define what constitutes
+the same occurrence, record its identity, and choose how edits map it.
+The optional test does not install dependencies automatically.
