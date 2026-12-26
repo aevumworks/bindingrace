@@ -30,3 +30,19 @@ test('range checks refuse empty invalid ranges; captured attributes are detached
     assert.throws(()=>captureSlice(d,...range),RangeError);
   assert.throws(()=>sliceMatches(d,1,2,null),TypeError);
 });
+
+test('native inherited application context rejects only action-relevant changes',async t=>{
+  let replay,replayLanguageContext;
+  try {({replay,replayLanguageContext}=await import('./prosemirror-mark-replay.mjs'));}
+  catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return t.skip('optional ProseMirror packages');throw e;}
+  const {versions}=replay();
+  if(versions['prosemirror-model']!=='1.25.1'||versions['prosemirror-transform']!=='1.10.5'||versions.orderedmap!=='2.1.1')
+    return t.skip('pinned framework versions');
+  const rows=replayLanguageContext();
+  assert.deepEqual(rows.map(x=>x.positionGuard),Array(6).fill(true));
+  assert.deepEqual(rows.map(x=>x.structuralSliceMatches),Array(6).fill(true));
+  assert.deepEqual(rows.map(x=>x.parentInclusiveMatches),[true,true,false,false,false,true]);
+  assert.deepEqual(rows.map(x=>x.effectiveLanguage),['en','en','en','en','fr','fr']);
+  assert.deepEqual(rows.map(x=>x.contextPrecondition),[true,true,true,true,false,false]);
+  assert.ok(rows.every(x=>x.stepMaps.every(n=>n===0)));
+});

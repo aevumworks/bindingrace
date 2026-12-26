@@ -371,3 +371,37 @@ ancestor context or authorization. Keep captures immutable and within the
 same application schema; do not use this as an untrusted JSON admission
 or URL safety check. The optional replay has no browser, clipboard,
 collaboration or model API dependency.
+
+### Add only the context the pending action actually depends on
+
+The same native replay now includes a separate, application-defined
+language precondition. For the invented two-paragraph fixture, the
+effective language is the selected paragraph's explicit override, or
+the document-root default. ProseMirror itself does not implement this
+inheritance rule; the application declares it.
+
+Actual `setNodeAttribute` and `setDocAttribute` steps have empty
+position maps. Each case keeps range 1–5 and ordinary native slice
+equality. The diagnostic `doc.slice(from,to,true)` also includes the
+enclosing paragraph's structure, but does not capture the root node's
+attributes.
+
+| Edit | Ordinary slice equal | Parent-inclusive slice equal | Declared language precondition |
+| --- | --- | --- | --- |
+| No change | yes | yes | pass |
+| Sibling paragraph language change | yes | yes | pass |
+| Selected paragraph presentation change | yes | no | pass |
+| Explicit override equal to inherited language | yes | no | pass |
+| Selected paragraph effective language en → fr | yes | no | revalidate |
+| Root fallback language en → fr | yes | yes | revalidate |
+
+The language-dependent action accepts the four irrelevant/equivalent
+cases and requires revalidation in the two changed-meaning cases.
+Parent-inclusive equality would both reject two harmless edits and
+miss the changed root fallback. The lesson is to capture explicitly
+declared effective dependencies, not to hash the whole ancestor tree
+or invalidate on every edit. The example checks one authored
+single-paragraph selection and a declared language value; it is not
+a general context extractor, language detector, permission check,
+or proof that a translation/edit is safe. Other actions require their
+own context contract and the separate occurrence/identity checks above.
