@@ -232,3 +232,58 @@ a ProseMirror defect, or a claim that right association always matches
 the application intent. Applications have to define what constitutes
 the same occurrence, record its identity, and choose how edits map it.
 The optional test does not install dependencies automatically.
+
+## Actual ProseMirror scalar offsets are not UTF-16 positions
+
+A selection produced by an agent or text tool may be measured in
+Unicode scalar values, while JavaScript text positions count UTF-16
+code units. This is separate from revision mapping or occurrence
+identity. A wrong unit may change the selected text even when the
+document revision has not changed.
+
+The [actual local replay](prosemirror-offset-replay.mjs) uses the same
+pinned ProseMirror packages above, one authored paragraph with one
+text node, and a half-open scalar span covering its final "B". Both
+the raw and converted spans are used in real replaceWith transactions.
+Node 24.24.0, prosemirror-model 1.25.1, prosemirror-transform 1.10.5:
+
+| Text fixture | Scalar start | UTF-16 start | Raw scalar-as-position edit |
+| --- | ---: | ---: | --- |
+| AB | 1 | 1 | correct |
+| A😀B | 2 | 3 | leaves isolated surrogate |
+| A𠀀B | 2 | 3 | leaves isolated surrogate |
+| A👩‍💻B | 4 | 6 | leaves isolated surrogate |
+| Ae + combining acute + B | 3 | 3 | correct |
+| A😀e + combining acute + B | 4 | 5 | replaces accent, leaves B |
+
+The numeric offsets are relative to the text node, not ProseMirror's
+document structure. In the first three malformed cases, an ordinary
+UTF-8 encoding replaces the surviving isolated surrogate with U+FFFD.
+The last incorrect edit is still well-formed Unicode; validity alone
+cannot detect its wrong selection. Converted offsets replace the B in
+all six actual fixtures.
+
+```js
+import {scalarToUtf16, utf16ToScalar} from "./text-offsets.mjs";
+const range = scalarToUtf16("A😀B", 2, 3); // {from: 3, to: 4}
+utf16ToScalar("A😀B", range.from, range.to); // {from: 2, to: 3}
+```
+
+The converter accepts half-open spans of the **exact same** well-formed
+text snapshot, up to 1,000,000 UTF-16 units, and refuses a UTF-16
+boundary inside a surrogate pair. It does not infer grapheme-cluster
+intent, text-node location, inline atom positions, paragraph
+structure, revision or occurrence identity. Bind the text node and
+revision separately before applying any edit. The optional replay's
+known text-node start is 1; this is not a universal document offset.
+No editor defect is asserted.
+
+```sh
+node prosemirror-offset-replay.mjs
+node --test text-offsets.test.mjs prosemirror-offset-replay.test.mjs
+```
+
+The native ProseMirror test needs the pinned optional dependencies
+listed above. The dependency-free offset test compares all 10,791
+half-open spans over strings of length 0–4 from five authored scalar
+values with an independent array-of-code-points slice and round trip.
