@@ -325,3 +325,49 @@ Rekeying alone restores uniqueness but does not supply the missing
 provenance. Moves, undo, collaborative history, external clipboard
 parsing, and actual UI behavior are not tested, and this is not a
 ProseMirror defect claim.
+
+## Native mark-only edits preserve text and offsets, not selected structure
+
+With the same pinned ProseMirror packages, a pending operation on a link
+may encounter a different link target even when its mapped range and
+selected visible text are unchanged. Native `removeMark` and `addMark`
+steps need not map any positions. A structural precondition is useful
+when the operation depends on formatting or link attributes.
+
+```sh
+node prosemirror-mark-replay.mjs
+node --test prosemirror-mark-replay.test.mjs
+```
+
+Actual Node 24.24.0 / ProseMirror 1.25.1 and 1.10.5, an invented
+paragraph containing a link with text "Plan" and a separate tail:
+
+| Edit | Same mapped range (1–5) and visible text | Native slice equality |
+| --- | --- | --- |
+| No change | yes | yes |
+| Change link target | yes | no |
+| Remove link | yes | no |
+| Add bold inside selection | yes | no |
+| Add bold only outside selection | yes | yes |
+| Remove and restore identical link | yes | yes |
+
+All mark-step position maps are empty. No destination was accessed.
+The optional helper captures trusted JSON-compatible slice content under
+the application schema, then reconstructs and compares it using native
+`Slice.eq`, including mark attributes:
+
+```js
+import {captureSlice, sliceMatches} from "./prosemirror-slice-guard.mjs";
+const captured = captureSlice(originalDoc, from, to);
+// First map the original range, verify its occurrence and current identity.
+const contentStillMatches = sliceMatches(currentDoc, mappedFrom, mappedTo, captured);
+```
+
+This is an additional structural precondition, **not** a replacement for
+revision mapping, stable occurrence identity, schema/version agreement,
+or a trusted selection receipt. The restored-link control intentionally
+passes: equality does not establish edit history, same occurrence,
+ancestor context or authorization. Keep captures immutable and within the
+same application schema; do not use this as an untrusted JSON admission
+or URL safety check. The optional replay has no browser, clipboard,
+collaboration or model API dependency.
