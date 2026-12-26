@@ -287,3 +287,41 @@ The native ProseMirror test needs the pinned optional dependencies
 listed above. The dependency-free offset test compares all 10,791
 half-open spans over strings of length 0–4 from five authored scalar
 values with an independent array-of-code-points slice and round trip.
+
+## Actual structured copy can duplicate an occurrence key
+
+The offset guard above checks the mapped original occurrence. It does
+not establish that the same key is globally unique: a structured copy
+may carry the original node's attributes. The optional replay uses the
+same pinned ProseMirror packages and real `Slice.toJSON`,
+`Slice.fromJSON` and `Transform.replaceRange` operations, without
+mounting a browser or handling clipboard data.
+
+```sh
+node prosemirror-copy-identity-replay.mjs
+node --test prosemirror-copy-identity-replay.test.mjs
+```
+
+On a document with two Plan references A and B, copying A before the
+original produces two occurrences with key "left" and item A. The
+native mapping still correctly tracks the original at position 2; a
+lookup for the first matching key finds the **copy** at position 1.
+Inserting after the original keeps its position 1 but still duplicates
+the key. The existing BindingRace explicit binder rejects both
+ambiguous snapshots, as intended.
+
+| Fixture | Mapped original passes local key guard | Global uniqueness | Binding of new copy |
+|---|---|---|---|
+| Original | yes | yes | not applicable |
+| Copy before | yes | no | snapshot refused |
+| Copy after | yes | no | snapshot refused |
+| Copy with a fresh occurrence key | yes | yes | unresolved without selection receipt |
+| Fresh occurrence key and explicit trusted copy record | yes | yes | A |
+
+The last two controls are application-defined toy operations. Do not
+infer a trustworthy selection record solely from copied node attributes:
+the application's trusted copy semantics must establish that intent.
+Rekeying alone restores uniqueness but does not supply the missing
+provenance. Moves, undo, collaborative history, external clipboard
+parsing, and actual UI behavior are not tested, and this is not a
+ProseMirror defect claim.
