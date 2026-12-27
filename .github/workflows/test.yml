@@ -1,0 +1,26 @@
+name: Test reference replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned optional native replay dependencies
+        run: npm install --no-save --no-package-lock --ignore-scripts prosemirror-model@1.25.1 prosemirror-transform@1.10.5 orderedmap@2.1.1 yjs@13.6.27 lib0@0.2.121 isomorphic.js@0.2.5
+      - name: Run complete suite with native dependencies
+        run: |
+          node --test --test-reporter=tap > observed-suite.tap
+          cat observed-suite.tap
+          grep -E '^# skipped 0$' observed-suite.tap
+      - name: Require native Yjs replay without skips
+        run: |
+          node --test --test-reporter=tap yjs-relative-identity-replay.test.mjs > observed-test.tap
+          cat observed-test.tap
+          grep -E '^# tests 1$' observed-test.tap
+          grep -E '^# pass 1$' observed-test.tap
+          grep -E '^# skipped 0$' observed-test.tap

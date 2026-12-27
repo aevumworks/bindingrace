@@ -405,3 +405,54 @@ single-paragraph selection and a declared language value; it is not
 a general context extractor, language detector, permission check,
 or proof that a translation/edit is safe. Other actions require their
 own context contract and the separate occurrence/identity checks above.
+
+## Actual Yjs relative positions survive deletions without preserving target identity
+
+A collaborative editor may receive an agent's pending reference action
+after edits arrive from another replica. Yjs
+[relative positions](https://docs.yjs.dev/api/relative-positions)
+track positions across document changes; they are not an application
+occurrence or selection receipt.
+
+The optional replay uses actual Yjs 13.6.27 encoded document updates,
+state vectors, and encoded/decoded relative positions between separate
+documents. Each invented mention is a Y.Map holding an occurrence key,
+item ID, and displayed label. It checks the converged data on both
+replicas and compares the captured target with the newly resolved slot.
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts yjs@13.6.27 lib0@0.2.121 isomorphic.js@0.2.5
+node yjs-relative-identity-replay.mjs
+node --test yjs-relative-identity-replay.test.mjs
+```
+
+| Remote edit | Right-associated resolved key | Left-associated resolved key | Right guard accepts? |
+| --- | --- | --- | --- |
+| Unchanged | left | left | yes |
+| Insert C before A | left | extra | yes |
+| Insert C after A | left | left | yes |
+| Delete A | right | right | no |
+| Replace A with C | right | extra | no |
+| Replace A with same item, fresh occurrence | right | new-left | no |
+| Duplicate original key | left | left | no |
+| Delete A, append a record with its old key | right | right | no |
+| Change selected item's ID | left | left | no |
+| Change selected visible label | left | left | no |
+
+All but the last case retain the expected displayed label at the
+right-associated position. The guard accepts three independently
+expected surviving cases, requiring the same key, item ID and label
+and a unique occurrence key. It does not search for an alternative
+target after deletion. A legitimate application-defined move may
+require a separate trusted move receipt; simply reusing the old key
+is not sufficient evidence.
+
+Two further observers receive an independent deletion and insertion
+from different writers in opposite delivery order. The resulting
+records agree (C, B). Both right-associated positions resolve at B,
+which still says Plan; the identity precondition rejects both.
+The replay does not model a user-facing editor, actual paste/undo,
+authorization, key allocation, or every possible concurrent edit.
+This is a narrow application-level acceptance test, not a claim
+of a Yjs defect. The application must define trusted identity and
+history semantics; a recycled key is not proof of the same occurrence.
