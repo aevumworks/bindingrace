@@ -456,3 +456,46 @@ authorization, key allocation, or every possible concurrent edit.
 This is a narrow application-level acceptance test, not a claim
 of a Yjs defect. The application must define trusted identity and
 history semantics; a recycled key is not proof of the same occurrence.
+
+### Nested anchors require current tree membership, not just a non-null position
+
+A follow-up uses a separate Y.Text for each mention label. It captures
+both the parent array slot and an encoded relative position inside the
+nested label. Each remote edit is replayed with garbage collection on
+and off, and the final binary document is loaded into a fresh observer.
+
+With GC on, replacing/deleting the original nested type yields an
+unresolved nested position. With GC off, that position can still resolve
+to a **detached type**. A non-null result is therefore insufficient.
+In both modes the parent-slot guard accepts a replacement with exactly
+the old key, ID and label, and accepts replacement of just the nested
+label by a new identical Y.Text. The nested live-membership guard
+rejects both, even though the serialized visible document is identical.
+
+```js
+import {captureNestedMention, resolveNestedMention} from './yjs-nested-guard.mjs';
+
+// The application owns an integrated Y.Array of Y.Map mentions.
+// Each map has unique "key", "id" and a nested Y.Text "label".
+const receipt = captureNestedMention(mentions, selectedIndex);
+const result = resolveNestedMention(mentions, receipt);
+if (result.status === 'matched') {
+  // The same nested label object still belongs to a live mention
+  // with the expected key, ID and label. Revalidate action rights separately.
+}
+```
+
+```sh
+node --test yjs-nested-identity-replay.test.mjs
+```
+
+The real Yjs 13.6.27 replay checks nine edits in each GC mode, then
+reloads each of the 18 snapshots from the actual binary update.
+The nested guard accepts unchanged, insertion before, and an in-place
+edit restoring the identical label. It declines deletion/replacement,
+nested-object replacement, changed ID, duplicate key and delete/append.
+It intentionally cannot distinguish every intervening text edit or
+prove authorization; for this action, replacing the nested label is
+a conservative reason to revalidate. Use only trusted captures from
+the same document lineage. No key lookup fallback; no claim that this
+helper detects all possible edits or that Yjs loses CRDT consistency.
