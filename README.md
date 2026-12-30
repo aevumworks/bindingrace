@@ -499,3 +499,16 @@ prove authorization; for this action, replacing the nested label is
 a conservative reason to revalidate. Use only trusted captures from
 the same document lineage. No key lookup fallback; no claim that this
 helper detects all possible edits or that Yjs loses CRDT consistency.
+
+## Native undo restores content, not necessarily the same relative anchor on another replica
+
+Yjs 13.6.27 actual UndoManager, with either plain JSON records or nested Y.Map records, deletes the first, middle or last of three identical-label occurrences. For each of six cases, observe initial state, delete, undo, redo and second undo on the local writer, a continuously synchronized replica, and a fresh document reconstructed from actual encoded updates (90 observations). All replica snapshots agree at each stage. For the 36 undo-stage observations, **12** old relative anchors resolve to the intended item; **24** resolve to the next occurrence or past the end, despite the restored snapshots being equal. This is a bounded observation of native history/anchor behavior, not a CRDT convergence failure or a claim of a faulty upstream implementation.
+
+A separate semantic check of the explicit `(occurrence key, item ID, label)` and unique key roster recognizes all 36 restored observations and refuses all 36 delete/redo observations. It does not prove that reuse of the old occurrence key was authorized by the application, or that the same physical CRDT item survives. The caller must explicitly establish undo semantics before using semantic recognition; the checker performs no editor mutation or action. Missing keys, duplicate keys and changed IDs remain unresolved.
+
+```sh
+node yjs-undo-identity-replay.mjs
+node --test yjs-undo-identity-replay.test.mjs
+```
+
+[Native observations](observed-yjs-undo.json). The existing native workflow pins Yjs 13.6.27 and requires all tests without skips; no browser or remote service is needed.

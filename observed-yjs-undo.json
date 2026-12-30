@@ -1,0 +1,2085 @@
+{
+  "version": "13.6.27",
+  "cases": [
+    {
+      "mode": "plain",
+      "selected": 0,
+      "stages": [
+        {
+          "stage": "before",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            }
+          ]
+        },
+        {
+          "stage": "delete",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": 0
+            }
+          ]
+        },
+        {
+          "stage": "redo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "second_undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "plain",
+      "selected": 1,
+      "stages": [
+        {
+          "stage": "before",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            }
+          ]
+        },
+        {
+          "stage": "delete",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": 1
+            }
+          ]
+        },
+        {
+          "stage": "redo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "second_undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "plain",
+      "selected": 2,
+      "stages": [
+        {
+          "stage": "before",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            }
+          ]
+        },
+        {
+          "stage": "delete",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 3,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 3,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": 2
+            }
+          ]
+        },
+        {
+          "stage": "redo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "second_undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 3,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 3,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "map",
+      "selected": 0,
+      "stages": [
+        {
+          "stage": "before",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            }
+          ]
+        },
+        {
+          "stage": "delete",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": 0
+            }
+          ]
+        },
+        {
+          "stage": "redo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "second_undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 0,
+              "hit": "left",
+              "anchor_matches": true,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": 0
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": false,
+              "semantic_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "map",
+      "selected": 1,
+      "stages": [
+        {
+          "stage": "before",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            }
+          ]
+        },
+        {
+          "stage": "delete",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": 1
+            }
+          ]
+        },
+        {
+          "stage": "redo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "second_undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 1,
+              "hit": "middle",
+              "anchor_matches": true,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": 1
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": false,
+              "semantic_index": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "map",
+      "selected": 2,
+      "stages": [
+        {
+          "stage": "before",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            }
+          ]
+        },
+        {
+          "stage": "delete",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 3,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 3,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": 2
+            }
+          ]
+        },
+        {
+          "stage": "redo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": null
+            }
+          ]
+        },
+        {
+          "stage": "second_undo",
+          "replicas": [
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 2,
+              "hit": "right",
+              "anchor_matches": true,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 3,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": 2
+            },
+            {
+              "rows": [
+                {
+                  "key": "left",
+                  "id": "A",
+                  "label": "Plan"
+                },
+                {
+                  "key": "middle",
+                  "id": "B",
+                  "label": "Plan"
+                },
+                {
+                  "key": "right",
+                  "id": "C",
+                  "label": "Plan"
+                }
+              ],
+              "index": 3,
+              "hit": null,
+              "anchor_matches": false,
+              "semantic_index": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observations": 90,
+  "restored_observations": 36,
+  "restored_anchor_matches": 12,
+  "restored_semantic_matches": 36
+}

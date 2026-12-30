@@ -19,8 +19,12 @@ jobs:
           grep -E '^# skipped 0$' observed-suite.tap
       - name: Require native Yjs replay without skips
         run: |
-          node --test --test-reporter=tap yjs-relative-identity-replay.test.mjs yjs-nested-identity-replay.test.mjs > observed-test.tap
+          node --test --test-reporter=tap yjs-relative-identity-replay.test.mjs yjs-nested-identity-replay.test.mjs yjs-undo-identity-replay.test.mjs > observed-test.tap
           cat observed-test.tap
-          grep -E '^# tests 3$' observed-test.tap
-          grep -E '^# pass 3$' observed-test.tap
+          grep -E '^# tests 4$' observed-test.tap
+          grep -E '^# pass 4$' observed-test.tap
           grep -E '^# skipped 0$' observed-test.tap
+      - name: Require reproducible undo replica observations
+        run: |
+          node yjs-undo-identity-replay.mjs > actual-undo.json
+          cmp actual-undo.json observed-yjs-undo.json
