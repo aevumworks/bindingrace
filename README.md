@@ -512,3 +512,51 @@ node --test yjs-undo-identity-replay.test.mjs
 ```
 
 [Native observations](observed-yjs-undo.json). The existing native workflow pins Yjs 13.6.27 and requires all tests without skips; no browser or remote service is needed.
+
+### Equal Yjs state vectors do not certify visible document equality
+
+Yjs state vectors summarize insertion clocks; deletions can alter visible
+content without incrementing those clocks. Actual Yjs 13.6.27 local
+fixtures use three distinct synthetic records and two isolated replicas.
+For each of three writer deletions, test a receiver with no deletion or
+one of the two other deletions: nine cases. **All nine** have equal
+state vectors but different visible rosters before the delete-set update
+exchange. Applying actual encoded state updates to both replicas
+produces exactly the independently expected remaining record roster in
+all nine. This is expected CRDT synchronization behavior, not a security
+or convergence defect. The test does not skip update exchange merely
+because clocks agree.
+
+For a trusted, separately approved ordered list of visible record IDs,
+use the dependency-free receipt:
+
+```json
+["left","right"]
+```
+
+and a separate observed capture:
+
+```json
+{"ids":["left","middle","right"],"equalStateVector":true}
+```
+
+```sh
+node yjs-visible-roster-receipt.mjs approved.json observed.json --require-approved-sha256 APPROVED_DIGEST
+```
+
+Exit 0 means the declared visible roster matches, 1 means a difference,
+2 unavailable/invalid. The state-vector flag is diagnostic, not an
+acceptance criterion. No synchronization, writes or editor actions are
+performed by the receiver. It does not certify complete CRDT state,
+other content, provenance, authorization, or history convergence.
+Use exact independently captured record identities in ordinary local
+trusted JSON, at most 4,096 distinct IDs and 1 MiB per input. The actual
+native replay is separate:
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts yjs@13.6.27 lib0@0.2.121 isomorphic.js@0.2.5
+node yjs-delete-vector-replay.mjs
+node --test yjs-delete-vector-replay.test.mjs
+```
+
+[Native observed results](observed-yjs-delete-vector.json).

@@ -1,0 +1,286 @@
+{
+  "yjs": "13.6.27",
+  "cases": [
+    {
+      "first": 0,
+      "second": null,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 0,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    },
+    {
+      "first": 0,
+      "second": 1,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 1,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    },
+    {
+      "first": 0,
+      "second": 2,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 1,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    },
+    {
+      "first": 1,
+      "second": null,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 0,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    },
+    {
+      "first": 1,
+      "second": 0,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 1,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    },
+    {
+      "first": 1,
+      "second": 2,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 1,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    },
+    {
+      "first": 2,
+      "second": null,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 0,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    },
+    {
+      "first": 2,
+      "second": 0,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 1,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    },
+    {
+      "first": 2,
+      "second": 1,
+      "before": {
+        "scope": "selected_visible_record_roster",
+        "matched": false,
+        "missing": 1,
+        "extra": 1,
+        "exactOrder": false,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterWriter": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      },
+      "afterReplica": {
+        "scope": "selected_visible_record_roster",
+        "matched": true,
+        "missing": 0,
+        "extra": 0,
+        "exactOrder": true,
+        "equalStateVector": true,
+        "convergenceProven": false
+      }
+    }
+  ],
+  "equalVectorButDifferentBefore": 9,
+  "bothMatchedAfter": 9
+}

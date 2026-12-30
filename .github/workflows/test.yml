@@ -28,3 +28,12 @@ jobs:
         run: |
           node yjs-undo-identity-replay.mjs > actual-undo.json
           cmp actual-undo.json observed-yjs-undo.json
+
+
+      - name: Require native delete-only state vector and roster distinction
+        run: |
+          node --test --test-reporter=tap yjs-delete-vector-replay.test.mjs > observed-delete-test.tap
+          cat observed-delete-test.tap
+          grep -E '^# skipped 0$' observed-delete-test.tap
+          node yjs-delete-vector-replay.mjs > actual-delete-vector.json
+          cmp actual-delete-vector.json observed-yjs-delete-vector.json
