@@ -560,3 +560,33 @@ node --test yjs-delete-vector-replay.test.mjs
 ```
 
 [Native observed results](observed-yjs-delete-vector.json).
+
+### Concurrent moves can converge to duplicated record IDs
+
+In a local Yjs 13.6.27 experiment, two replicas independently move an
+item to opposite ends of a four-record list using delete + reinsert.
+Eight cases cross the moved IDs B/C and the chosen endpoints. Both
+writers and two fresh documents applying updates in opposite order
+(32 observations) converge. When both writers move the same ID, all
+four cases contain a duplicate ID. The four disjoint-target cases
+preserve membership. This is an application data-model observation,
+not a CRDT implementation defect.
+
+Using a separate rank map keyed by stable record ID preserves the
+four distinct IDs in all eight cases. For same-ID moves, the converged
+rank is one of the two proposed ranks, but the application still lacks
+evidence to decide which intent should win. The pure
+`planMoves(ids, moves)` helper accepts two explicit endpoint moves:
+identical intents are idempotent, disjoint opposite endpoints commute,
+and competing destinations or same-endpoint ordering remain unresolved.
+It does not mutate documents or resolve arbitrary reorder conflicts.
+For the four disjoint-target native cases the keyed order matches
+the independent plan; the four conflicting cases require a decision.
+
+```sh
+node --test concurrent-move-plan.test.mjs yjs-move-identity-replay.test.mjs
+node yjs-move-identity-replay.mjs
+```
+
+The planner has no dependencies. The native replay requires the pinned
+Yjs dependencies in the CI workflow. [Observed cases](observed-yjs-move-identity.json).

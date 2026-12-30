@@ -37,3 +37,13 @@ jobs:
           grep -E '^# skipped 0$' observed-delete-test.tap
           node yjs-delete-vector-replay.mjs > actual-delete-vector.json
           cmp actual-delete-vector.json observed-yjs-delete-vector.json
+
+      - name: Require concurrent move identity replay
+        run: |
+          node --test --test-reporter=tap concurrent-move-plan.test.mjs yjs-move-identity-replay.test.mjs > observed-move-test.tap
+          cat observed-move-test.tap
+          grep -E '^# tests 3$' observed-move-test.tap
+          grep -E '^# pass 3$' observed-move-test.tap
+          grep -E '^# skipped 0$' observed-move-test.tap
+          node yjs-move-identity-replay.mjs > actual-move-identity.json
+          cmp actual-move-identity.json observed-yjs-move-identity.json
