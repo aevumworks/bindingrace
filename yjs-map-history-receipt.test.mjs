@@ -28,3 +28,55 @@ test('CLI accepts only pinned plan and leaves input bytes intact',()=>{
     }
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('exhaustive independent delta-history oracle for all five-step scalar histories',()=>{
+  // The product uses whole-map snapshots. The independent oracle stores
+  // only one reversible key/value delta per edit so it cannot share that
+  // snapshot-stack implementation's branch-clearing mistakes.
+  const keys=['a','b'];
+  const ops=[{kind:'undo'},{kind:'redo'},...keys.flatMap(key=>[
+    {kind:'delete',key},{kind:'set',key,value:0},{kind:'set',key,value:1}
+  ])];
+  const ordered=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>a<b?-1:a>b?1:0));
+  function step(state,op){
+    const n={m:{...state.m},u:state.u.slice(),r:state.r.slice()};
+    if(op.kind==='undo'||op.kind==='redo'){
+      const src=op.kind==='undo'?n.u:n.r,dst=op.kind==='undo'?n.r:n.u;
+      if(src.length){
+        const d=src.pop(),v=op.kind==='undo'?d.before:d.after;
+        if(v===undefined)delete n.m[d.key];else n.m[d.key]=v;
+        dst.push(d);
+      }
+      return n;
+    }
+    const before=n.m[op.key],after=op.kind==='delete'?undefined:op.value;
+    if(before===after)return null; // admission excludes no-op edits
+    n.u.push({key:op.key,before,after});n.r=[];
+    if(after===undefined)delete n.m[op.key];else n.m[op.key]=after;
+    return n;
+  }
+  let traces=0,stages=0,negativeControls=0;
+  function visit(initial,state,history,snapshots,left){
+    if(left===0){
+      const plan={initial,operations:history};
+      assert.deepEqual(expected(plan),snapshots);
+      assert.equal(review(plan,snapshots).matched,true);
+      const index=traces%snapshots.length;
+      const altered=snapshots.map(x=>({...x}));
+      altered[index].guard=99;
+      const verdict=review(plan,altered);
+      assert.equal(verdict.matched,false);
+      assert.deepEqual(verdict.discrepancies,[{stage:index,keys:['guard']}]);
+      traces++;stages+=snapshots.length;negativeControls++;return;
+    }
+    for(const op of ops){
+      const n=step(state,op);
+      if(n)visit(initial,n,history.concat(op),snapshots.concat(ordered(n.m)),left-1);
+    }
+  }
+  for(const initial of [{},{a:0},{b:1},{a:1,b:0}])
+    visit(initial,{m:initial,u:[],r:[]},[],[initial],5);
+  assert.equal(traces,31104);
+  assert.equal(stages,186624);
+  assert.equal(negativeControls,31104);
+});
