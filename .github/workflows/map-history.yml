@@ -1,0 +1,24 @@
+name: Native scalar-map undo history
+on:
+  push:
+    paths: ['yjs-map-history-*.mjs','observed-map-history-*.json','.github/workflows/map-history.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        version: ['27','33']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test yjs-map-history-receipt.test.mjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts yjs@13.6.${{ matrix.version }} lib0@0.2.121 isomorphic.js@0.2.5
+      - run: node yjs-map-history-native.mjs > actual.json && cmp actual.json observed-map-history-${{ matrix.version }}.json

@@ -1,0 +1,23 @@
+{
+  "version": "13.6.27",
+  "cases": 24,
+  "by_branch": {
+    "none": {
+      "cases": 6,
+      "failed": 0
+    },
+    "new": {
+      "cases": 6,
+      "failed": 6
+    },
+    "edit": {
+      "cases": 6,
+      "failed": 6
+    },
+    "delete": {
+      "cases": 6,
+      "failed": 6
+    }
+  },
+  "rows_sha256": "2f58c4bb61e26c75926e925c49c4e574728161da5978a107718c8f8c60f42c28"
+}

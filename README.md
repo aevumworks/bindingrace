@@ -590,3 +590,35 @@ node yjs-move-identity-replay.mjs
 
 The planner has no dependencies. The native replay requires the pinned
 Yjs dependencies in the CI workflow. [Observed cases](observed-yjs-move-identity.json).
+
+## A new local edit must not erase an earlier approved undo intent
+
+[One single-writer scalar-map history report](https://github.com/yjs/yjs/issues/878)
+compares a conventional branch-clearing undo stack with actual Y.Map snapshots.
+The plan is an initial map of bounded safe integers and ordered `set`, `delete`,
+`undo`, `redo` operations, with each edit a distinct undo step. An observed
+array contains the initial snapshot followed by the actual snapshot after
+**every** operation. A new edit clears redo only. The checker identifies
+mismatched stages and keys (including lost keys or sibling changes), never
+alters the map, and does not model remote collaboration or physical CRDT identity.
+
+```sh
+node --test yjs-map-history-receipt.test.mjs
+node yjs-map-history-receipt.mjs plan.json actual.json --plan-sha256 APPROVED_SHA256
+```
+
+Exit 0 matches, 1 discrepancy, 2 evidence unavailable. Use ordinary generated
+UTF-8 JSON objects with unique names, not untrusted executable inputs.
+
+Native Yjs 13.6.27 and 13.6.33 each ran 24 synthetic single-client histories
+(three initial values, two keys, four branch forms). All six no-branch controls
+restored the original map; all 18 histories with an intervening unrelated
+new/edit/delete operation lost the original key on the final undo. The
+observed full ordered rows agree across versions. This is observed local data
+behavior, not a replacement algorithm or a recommendation to ignore remote
+edits. [13.6.27](observed-map-history-27.json), [13.6.33](observed-map-history-33.json).
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts yjs@13.6.33 lib0@0.2.121 isomorphic.js@0.2.5
+node yjs-map-history-native.mjs
+```
