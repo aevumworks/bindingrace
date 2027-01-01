@@ -1,0 +1,11 @@
+{
+  "node": "v24.24.0",
+  "utf16_units": 160000,
+  "scalar_count": 120000,
+  "spans": 120,
+  "roundtrip_sha256": "2338fc1c500490e63a79254fc1856ef3996266aab339140911eae4575f543628",
+  "median_ms": {
+    "original": 290.93361400000003,
+    "indexed": 4.604785000000106
+  }
+}

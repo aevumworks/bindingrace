@@ -234,6 +234,7 @@ the same occurrence, record its identity, and choose how edits map it.
 The optional test does not install dependencies automatically.
 
 ## Actual ProseMirror scalar offsets are not UTF-16 positions
+[Reusable sparse text-offset index](TEXT-OFFSET-INDEX.md): build once for repeated range queries on the same immutable snapshot.
 
 A selection produced by an agent or text tool may be measured in
 Unicode scalar values, while JavaScript text positions count UTF-16
