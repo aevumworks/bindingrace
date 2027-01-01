@@ -23,10 +23,19 @@ export function bind({occurrences,catalog,selections=[]},method) {
   const byKey=unique(occurrences,'key','occurrence');
   const byId=unique(catalog,'id','catalog');
   const seen=unique(selections,'key','selection');
-  if ([...byKey.values(),...byId.values()].some(row=>!text(row.label)))
-    throw new TypeError('expected nonempty labels');
+  for (const roster of [byKey,byId]) {
+    for (const row of roster.values()) {
+      if (!text(row.label)) throw new TypeError('expected nonempty labels');
+    }
+  }
   if (selections.some(row=>!byKey.has(row.key) || !text(row.id)))
     throw new TypeError('invalid selection: unknown occurrence or invalid ID');
+  // Explicit selection is the normal CLI path. It never uses label
+  // ordering, so do not allocate FIFO groups or scan the same catalog twice.
+  if (method==='explicit') return occurrences.map(({key,label})=>{
+    const record=seen.get(key);
+    return {key,id:record && byId.get(record.id)?.label===label?record.id:null};
+  });
   const catalogLists=new Map(), selectedLists=new Map(), positions=new Map();
   for (const row of byId.values()) append(catalogLists,row.label,row.id);
   for (const row of seen.values()) {
@@ -35,10 +44,7 @@ export function bind({occurrences,catalog,selections=[]},method) {
   }
   return occurrences.map(({key,label})=>{
     let id=null;
-    if (method==='explicit') {
-      const record=seen.get(key);
-      if (record && byId.get(record.id)?.label===label) id=record.id;
-    } else if (method==='label_first') {
+    if (method==='label_first') {
       id=catalogLists.get(label)?.[0]??null;
     } else {
       const lists=method==='catalog_fifo'?catalogLists:selectedLists;

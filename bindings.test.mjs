@@ -104,3 +104,50 @@ for (const [name, change] of [
     }
   });
 }
+
+test('all four methods match independent ordered-list oracle with stale and reused selections',()=>{
+  let seed=0x1835;
+  const pick=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
+  const labels=['Plan','plan','e\u0301','é','文档','😀'];
+  for(let trial=0;trial<400;trial++){
+    const catalog=Array.from({length:1+pick(16)},(_,i)=>({id:'id'+i,label:labels[pick(labels.length)]}));
+    const occurrences=Array.from({length:1+pick(24)},(_,i)=>({key:'key'+i,label:labels[pick(labels.length)]}));
+    const selections=occurrences.filter(()=>pick(4)>0).map(o=>({key:o.key,id:pick(7)?catalog[pick(catalog.length)].id:'stale'}));
+    // Rotate and reverse without random-sort comparator instability.
+    const cut=pick(selections.length+1);
+    const trace={catalog:catalog.slice().reverse(),occurrences,selections:selections.slice(cut).concat(selections.slice(0,cut))};
+    for(const method of methods){
+      const truth=occurrences.map((o,i)=>{
+        let selected;
+        if(method==='explicit'){
+          const s=trace.selections.find(x=>x.key===o.key);
+          selected=s?trace.catalog.find(x=>x.id===s.id&&x.label===o.label):undefined;
+        }else{
+          const roster=method==='selection_fifo'?trace.selections.map(s=>{
+            const picked=trace.catalog.find(c=>c.id===s.id);
+            return picked?.label===occurrences.find(x=>x.key===s.key).label?picked:null;
+          }).filter(Boolean):trace.catalog;
+          const ordinal=method==='label_first'?0:occurrences.slice(0,i).filter(x=>x.label===o.label).length;
+          selected=roster.filter(c=>c.label===o.label)[ordinal];
+        }
+        return {key:o.key,id:selected?.id??null};
+      });
+      assert.deepEqual(bind(trace,method),truth);
+    }
+  }
+});
+
+test('unused rosters still undergo the full input validation',()=>{
+  for(const method of methods){
+    for(const mutate of [
+      x=>{x.catalog[0].label=''},
+      x=>{x.occurrences[1].label=null},
+      x=>{x.selections[0].id=''},
+      x=>{x.selections[0].key='unknown'},
+      x=>{x.selections.push({...x.selections[0]})}
+    ]){
+      const input=example();mutate(input);
+      assert.throws(()=>bind(input,method));
+    }
+  }
+});

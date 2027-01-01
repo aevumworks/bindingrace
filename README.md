@@ -52,6 +52,34 @@ node replay.mjs | diff -u observed-binding.json -
 node async-replay.mjs
 ```
 
+### Large explicit-binding traces
+
+Explicit lookup needs only stable occurrence, catalog and selection identities.
+It now skips building unused label FIFO groups, while validating all three
+rosters as before. The three experimental label-based baselines still
+construct their previous groups. Document order, unresolved records and
+every returned binding remain unchanged.
+
+On local Node 24.24 with 250,000 invented occurrences/catalog items,
+separate process peak RSS for the ordinary explicit path fell from
+280,872 to 232,144 KiB with unique labels (about 17% lower), and
+261,656 to 231,088 KiB with 128 repeated labels (about 12% lower).
+Two measured timing comparisons varied with the local runtime; the
+primary result is memory, not a claimed universal speedup. In both
+cases the complete serialized binding roster had the same SHA-256:
+`254cba51f970d19256505ea319b632f7e4a42e53262f7e3e21684e82cd2266fe`.
+Peak RSS includes the invented inputs and process overhead.
+
+To reproduce using the trusted baseline at
+`b2ce2151c4f373902ab04976421684513ee9a233`:
+```sh
+node benchmark_binding_memory.mjs /path/to/baseline/bindings.mjs
+```
+An additional 400 seeded traces compare all four methods with an
+independent ordered-list implementation, including stale selections,
+Unicode labels, intentional reuse and reordered rosters. Invalid
+unused rosters remain invalid for every method.
+
 ## Same observation, opposite intent
 
 Fix the visible document `@Plan / @Plan`, the catalog order `[A,B]`
